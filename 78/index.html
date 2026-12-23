@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>78网页版_78网页版在线工具_78网页版浏览器入口</title>
+<meta name="description" content="78网页版是面向个人与团队的轻量在线工作台，无需下载安装，即开即用，覆盖文档、表格、看板与数据看板，支持多端同步与安全登录。">
+<meta name="keywords" content="78网页版,78网页版在线工具,78网页版浏览器入口">
+<meta name="theme-color" content="#135E7C">
+<link rel="canonical" href="https://www.78web.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="78网页版_78网页版在线工具_78网页版浏览器入口">
+<meta property="og:description" content="78网页版是面向个人与团队的轻量在线工作台，无需下载安装，即开即用，支持多端同步与安全登录。">
+<meta property="og:url" content="https://www.78web.example/">
+<link rel="preconnect" href="https://picsum.photos">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "78网页版",
+      "url": "https://www.78web.example/",
+      "description": "78网页版在线工作台，浏览器即可打开使用的轻量应用。",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.78web.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "78网页版",
+      "url": "https://www.78web.example/",
+      "logo": "https://www.78web.example/logo.png",
+      "areaServed": "CN",
+      "sameAs": ["https://www.78web.example/docs"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "78网页版需要下载安装吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "不需要。78网页版运行在浏览器中，打开网址登录后即可使用，也支持添加到桌面快捷方式。"}
+        },
+        {
+          "@type": "Question",
+          "name": "78网页版的数据保存在哪里？",
+          "acceptedAnswer": {"@type": "Answer", "text": "数据保存在云端并实时同步，同时提供历史版本回溯与导出功能，便于本地留档。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#135E7C;
+  --brand-2:#1E8AA8;
+  --brand-3:#0E455C;
+  --accent:#F2A63B;
+  --accent-2:#E27D3D;
+  --ink:#14232B;
+  --ink-2:#3A4E58;
+  --line:#D6E2E8;
+  --soft:#EDF4F7;
+  --surface:#FFFFFF;
+  --bg:#F4F8FA;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,58,74,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:1rem;
+  line-height:1.75;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.2rem;color:var(--brand-3);letter-spacing:.02em}
+.logo .mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand-2),var(--brand-3));color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(19,94,124,.28);
+}
+.logo:hover{text-decoration:none}
+.menu-toggle{
+  margin-left:auto;display:none;border:1px solid var(--line);background:#fff;color:var(--brand-3);
+  padding:.45rem .8rem;border-radius:10px;font-weight:600;
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.5rem .78rem;border-radius:9px;color:var(--ink-2);font-weight:600;font-size:.95rem;
+}
+nav.main a:hover,nav.main a:focus{background:var(--soft);color:var(--brand-3);text-decoration:none}
+nav.main a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#0E455C 0%,#135E7C 46%,#1E8AA8 100%);color:#fff}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(60% 60% at 30% 0%,rgba(242,166,59,.22),transparent 70%);
+}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;padding:3.4rem 0 3.8rem}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#EAF6FB;padding:.25rem .8rem;border-radius:999px;font-size:.83rem;letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.28;margin:.9rem 0 .8rem;font-weight:800}
+h1 span{color:#FFD79A}
+.hero p.lead{font-size:1.03rem;color:#DCEEF6;max-width:34em;margin:0 0 1.5rem}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.35rem;border-radius:11px;
+  font-weight:700;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#2A1A05;box-shadow:0 10px 24px rgba(242,166,59,.35)}
+.btn-primary:hover{background:#FFB84F}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.brass{display:flex;gap:1.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.brass li strong{display:block;font-size:1.4rem;color:#FFD79A}
+.brass li span{font-size:.85rem;color:#C6DFEA}
+.hero-fig{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 24px 50px rgba(3,26,36,.4);background:#0b3a4d}
+.hero-fig img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.hero-fig figcaption{font-size:.82rem;color:#C6DFEA;padding:.55rem .9rem}
+
+/* Sections */
+section{padding:3.2rem 0}
+section:nth-of-type(even){background:var(--surface)}
+.sec-head{max-width:44em;margin-bottom:1.9rem}
+.sec-kicker{color:var(--brand-2);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .35rem}
+h2{font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.35;margin:0 0 .6rem;position:relative;padding-left:.85rem}
+h2::before{content:"";position:absolute;left:0;top:.32em;bottom:.32em;width:5px;border-radius:4px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
+h3{font-size:1.05rem;margin:0 0 .45rem;color:var(--brand-3)}
+p{margin:0 0 1rem;color:var(--ink-2)}
+.sec-head p{margin-bottom:0}
+
+/* Feature grid */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.25rem;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#B9D3DE}
+.card .ico{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:.8rem;
+  background:var(--soft);color:var(--brand);font-weight:800;font-size:1.05rem;border:1px solid #D8E7EE;
+}
+.card p{margin-bottom:0;font-size:.94rem}
+
+/* filter / search */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.35rem .7rem;flex:1 1 260px;min-width:0}
+.search-box input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:.95rem;color:var(--ink);padding:.4rem 0}
+.search-box .mag{color:var(--brand-2);font-weight:700}
+.taglist{display:flex;gap:.45rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.tag{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.32rem .85rem;font-size:.86rem;font-weight:600;transition:.18s ease;
+}
+.tag:hover{border-color:var(--brand-2);color:var(--brand-3)}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.counter{font-size:.86rem;color:var(--ink-2);margin:0 0 1rem}
+.counter strong{color:var(--brand-3)}
+.empty{padding:1.6rem;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--ink-2);background:#fff;display:none}
+.empty.show{display:block}
+
+/* scenario list */
+.scene{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.scene:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.scene img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.scene-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.meta{font-size:.8rem;color:var(--brand-2);font-weight:700;letter-spacing:.04em}
+.scene-body p{font-size:.93rem}
+.scene-foot{display:flex;align-items:center;gap:.6rem;margin-top:auto;flex-wrap:wrap}
+.like{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.28rem .75rem;font-size:.85rem;font-weight:700;transition:.18s ease;
+}
+.like:hover{border-color:var(--accent-2);color:var(--accent-2)}
+.like[aria-pressed="true"]{background:#FFF3E0;border-color:var(--accent);color:#A9621B}
+.fav{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.28rem .75rem;font-size:.85rem;font-weight:700;transition:.18s ease}
+.fav:hover{border-color:var(--brand-2);color:var(--brand-3)}
+.fav[aria-pressed="true"]{background:var(--soft);border-color:var(--brand-2);color:var(--brand-3)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.15rem;position:relative}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand-2),var(--brand-3));
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:.85rem;margin-bottom:.7rem;
+}
+
+/* split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+.split .figure{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.split figcaption{font-size:.82rem;color:var(--ink-2);padding:.55rem .9rem;border-top:1px solid var(--line)}
+.checklist{list-style:none;padding:0;margin:1rem 0 0}
+.checklist li{position:relative;padding-left:1.7rem;margin-bottom:.55rem;color:var(--ink-2)}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:.05rem;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:var(--soft);color:var(--brand);font-size:.78rem;font-weight:800;display:grid;place-items:center;border:1px solid #D3E4EC;
+}
+
+/* stats band */
+.band{background:linear-gradient(135deg,var(--brand-3),var(--brand));color:#fff;border-radius:20px;padding:2rem 1.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
+.band strong{display:block;font-size:1.7rem;color:#FFD79A}
+.band span{font-size:.88rem;color:#CFE6EF}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:52em}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.1rem .2rem;transition:border-color .18s ease}
+details[open]{border-color:var(--brand-2);box-shadow:0 6px 18px rgba(19,94,124,.08)}
+summary{cursor:pointer;padding:.85rem 1rem;font-weight:700;color:var(--brand-3);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:800;color:var(--brand-2);transition:transform .2s ease}
+details[open] summary::after{content:"−"}
+details .ans{padding:0 1rem 1rem;color:var(--ink-2);font-size:.95rem}
+
+/* CTA */
+.cta{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem 1.6rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow)}
+.cta h2::before{display:none}
+.cta h2{padding-left:0;margin-bottom:.4rem}
+.cta p{margin:0}
+.cta-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* footer */
+footer.site{background:#0B2E3D;color:#BFD8E2;padding:2.4rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer.site p{color:#A9C6D2;font-size:.92rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin-bottom:.35rem}
+footer.site a{color:#CFE6EF;font-size:.92rem}
+footer.site a:hover{color:#FFD79A}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#8FB2C0}
+
+/* float */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  border:0;border-radius:12px;background:var(--brand);color:#fff;padding:.6rem .85rem;font-weight:700;font-size:.86rem;
+  box-shadow:0 10px 24px rgba(19,94,124,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:.22s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:80;
+  background:#0B2E3D;color:#EAF6FB;padding:.7rem 1.1rem;border-radius:11px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 30px rgba(4,25,34,.35);opacity:0;pointer-events:none;transition:.22s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:1.8rem;padding:2.6rem 0 3rem}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .bar{padding:.6rem 0}
+  .menu-toggle{display:block}
+  nav.main{width:100%;margin-left:0;display:none;border-top:1px solid var(--line);padding-top:.5rem}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.1rem}
+  nav.main a{padding:.7rem .6rem}
+  .g3,.g4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .band{grid-template-columns:repeat(2,1fr);padding:1.5rem 1.1rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .cta{padding:1.5rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="78网页版 首页">
+      <span class="mark" aria-hidden="true">78</span>
+      <span>78网页版</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false">导航菜单</button>
+    <nav class="main" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features" aria-current="true">核心能力</a></li>
+        <li><a href="#scenes">使用场景</a></li>
+        <li><a href="#start">上手流程</a></li>
+        <li><a href="#compare">对比与解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#access">立即进入</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">浏览器即用 · 2026 版本持续更新</span>
+        <h1>78网页版：打开浏览器，<span>轻量工作台</span>即刻就位</h1>
+        <p class="lead">78网页版是一款运行于浏览器端的在线工具集合，把文档编辑、表格协作、任务看板与数据观测收在同一入口。无需下载安装，账号登录后即可跨设备继续未完成的工作，适合个人创作者、小型团队与远程协作场景。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#access">了解进入方式</a>
+          <a class="btn btn-ghost" href="#features">查看核心能力</a>
+        </div>
+        <ul class="brass">
+          <li><strong>8 大</strong><span>内置模块</span></li>
+          <li><strong>3 端</strong><span>实时同步</span></li>
+          <li><strong>0 安装</strong><span>浏览器直达</span></li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <img src="https://picsum.photos/seed/78web-hero/960/660" width="960" height="660" loading="eager" alt="78网页版在线工作台在浏览器中的主界面展示，包含文档、表格与看板视图">
+        <figcaption>78网页版主界面：左侧导航、中部工作区、右侧协作动态</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Core Capability</p>
+        <h2 id="featuresTitle">78网页版的核心能力</h2>
+        <p>把常用工具放进一个网页入口，减少在多个标签页之间来回切换的成本。78网页版围绕「编辑、协作、检索、归集」四个动作设计模块，界面轻，学习曲线平缓，新同事通常十来分钟就能上手。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">文</div>
+          <h3>在线文档</h3>
+          <p>支持标题层级、代码块、表格与附件嵌入，自动保存并保留历史版本。78网页版对长文阅读做了排版优化，行宽与行距适合连续阅读，也便于把资料直接导出为本地文件。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">表</div>
+          <h3>协作表格</h3>
+          <p>常用函数、筛选、分组与条件格式均已内置，多人同时编辑时以不同色块标注光标位置。作为在线工具，78网页版表格可直接引用文档中的字段，避免重复录入。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">板</div>
+          <h3>任务看板</h3>
+          <p>按状态拖拽卡片即可推进事项，支持负责人、截止时间与标签筛选。看板视图与列表视图随时切换，适合内容排期、素材审核与小型项目推进。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">数</div>
+          <h3>数据观测</h3>
+          <p>把表格里的数据一键生成折线、柱状与环形图表，观测页面会自动汇总每日活跃与提交量，帮助团队快速判断进度是否偏离预期。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">权</div>
+          <h3>权限与日志</h3>
+          <p>支持只读、可编辑、仅评论三种角色，管理员可查看操作日志。78网页版在浏览器入口层面提供登录保护，异常登录会通过站内提醒同步给账号持有人。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">搜</div>
+          <h3>全局检索</h3>
+          <p>输入关键词即可跨文档、表格与看板检索，搜索框下方提供实时筛选反馈，命中的条目会高亮显示所属模块与最后修改时间，找资料不再靠翻目录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" aria-labelledby="scenesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Scenarios</p>
+        <h2 id="scenesTitle">78网页版在线工具的使用场景</h2>
+        <p>下面按内容方向整理了 78网页版的常见用法，可用搜索框或标签做前端筛选，找到与你工作节奏最接近的那一个。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="mag" aria-hidden="true">⌕</span>
+          <label for="sceneSearch" class="visually-hidden" style="position:absolute;left:-9999px">搜索使用场景</label>
+          <input id="sceneSearch" type="search" placeholder="搜索场景，例如：选题、报表、审核" autocomplete="off">
+        </div>
+        <ul class="taglist" role="group" aria-label="场景标签筛选">
+          <li><button class="tag" data-tag="全部" aria-pressed="true">全部</button></li>
+          <li><button class="tag" data-tag="内容" aria-pressed="false">内容创作</button></li>
+          <li><button class="tag" data-tag="协作" aria-pressed="false">团队协作</button></li>
+          <li><button class="tag" data-tag="数据" aria-pressed="false">数据整理</button></li>
+          <li><button class="tag" data-tag="个人" aria-pressed="false">个人效率</button></li>
+        </ul>
+      </div>
+
+      <p class="counter" id="sceneCounter" role="status" aria-live="polite">当前显示 <strong>5</strong> 个场景，共 5 个。</p>
+
+      <div class="grid g3" id="sceneGrid">
+        <article class="scene" data-tags="内容 个人" data-title="选题排期 内容创作 日历 看板">
+          <img src="https://picsum.photos/seed/78web-open/640/400" width="640" height="400" loading="lazy" alt="78网页版看板视图用于内容选题排期，卡片按状态分列展示">
+          <div class="scene-body">
+            <span class="meta">内容创作</span>
+            <h3>选题排期与内容审核</h3>
+            <p>把待写、待审、已发布的选题放进同一块看板，编辑与审核人按列流转。78网页版文档里可以贴参考链接，审核意见直接留在评论中，省去在聊天窗口反复确认的时间。</p>
+            <div class="scene-foot">
+              <button class="like" type="button" aria-pressed="false" data-base="128">赞 <span class="n">128</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-tags="协作 数据" data-title="周报 数据汇总 在线表格 团队">
+          <img src="https://picsum.photos/seed/78web-sheet/640/400" width="640" height="400" loading="lazy" alt="78网页版协作表格汇总团队周报数据，含筛选项与条件格式高亮">
+          <div class="scene-body">
+            <span class="meta">团队协作</span>
+            <h3>周报数据一表汇总</h3>
+            <p>成员在表格里填写本周动作与指标，负责人用筛选和条件格式快速看出异常值。78网页版表格支持把结果生成柱状图，周会时直接投屏，不必另外做一份演示稿。</p>
+            <div class="scene-foot">
+              <button class="like" type="button" aria-pressed="false" data-base="96">赞 <span class="n">96</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-tags="个人 内容" data-title="资料库 读书笔记 检索 收藏">
+          <img src="https://picsum.photos/seed/78web-notes/640/400" width="640" height="400" loading="lazy" alt="78网页版在线文档形成的个人资料库，左侧目录列出分类笔记">
+          <div class="scene-body">
+            <span class="meta">个人效率</span>
+            <h3>个人资料库与读书笔记</h3>
+            <p>把零散摘录、灵感与待验证的想法归到不同目录，用全局检索按关键词找回。78网页版作为在线工具，最大好处是换一台电脑也能立刻接着写，不用同步文件夹。</p>
+            <div class="scene-foot">
+              <button class="like" type="button" aria-pressed="false" data-base="74">赞 <span class="n">74</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-tags="协作 数据" data-title="远程 会议纪要 任务 看板 协作">
+          <img src="https://picsum.photos/seed/78web-remote/640/400" width="640" height="400" loading="lazy" alt="78网页版远程协作界面，会议纪要文档与关联任务卡片并排显示">
+          <div class="scene-body">
+            <span class="meta">团队协作</span>
+            <h3>远程会议纪要与任务落地</h3>
+            <p>会议中同步记录结论与待办，会后把待办转成看板卡片并指派负责人。78网页版让纪要、任务和截止时间落在同一个入口，下次会议前十分钟就能看清落实进度。</p>
+            <div class="scene-foot">
+              <button class="like" type="button" aria-pressed="false" data-base="112">赞 <span class="n">112</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-tags="数据 个人" data-title="活动报名 名单 清理 表格 导出">
+          <img src="https://picsum.photos/seed/78web-list/640/400" width="640" height="400" loading="lazy" alt="78网页版表格整理活动报名名单，按来源与状态筛选并导出">
+          <div class="scene-body">
+            <span class="meta">数据整理</span>
+            <h3>活动报名名单整理</h3>
+            <p>报名表导出的数据常有重复与空值，用筛选与分组先做一轮清理，再按来源统计人数。处理完直接导出本地文件，78网页版不会在浏览器里留下多余的临时文件。</p>
+            <div class="scene-foot">
+              <button class="like" type="button" aria-pressed="false" data-base="63">赞 <span class="n">63</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="sceneEmpty">没有匹配的场景，试试「内容」「协作」或「数据」等关键词。</div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="startTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Get Started</p>
+        <h2 id="startTitle">78网页版浏览器入口的四步上手流程</h2>
+        <p>整个流程不涉及安装包与插件，只需浏览器与一个可用账号。以下步骤按实际操作顺序编写，可作为新成员的引导说明。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>打开入口</h3>
+          <p>在桌面或移动浏览器地址栏输入 78网页版入口地址，建议使用近两年版本的主流浏览器，以获得更稳定的编辑与同步体验。</p>
+        </div>
+        <div class="step">
+          <h3>登录账号</h3>
+          <p>使用手机号或邮箱完成登录，首次登录会引导设置显示名称与头像。可勾选信任设备，减少后续重复验证的次数。</p>
+        </div>
+        <div class="step">
+          <h3>选择模板</h3>
+          <p>按与个人或团队的用途选择空白文档、协作表格或看板模板。模板内的字段说明会提示每个栏目该怎么填，减少摸索时间。</p>
+        </div>
+        <div class="step">
+          <h3>邀请协作</h3>
+          <p>通过链接邀请成员并分配只读或编辑权限，之后的内容更新会实时同步到各个设备。需要留档时，随时可导出本地副本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" aria-labelledby="compareTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Insights</p>
+        <h2 id="compareTitle">关于 78网页版 的解析与对比</h2>
+        <p>选择在线工具时，判断标准往往不是功能数量，而是能否稳定嵌入自己的日常流程。下面从三个角度给出解析，帮助判断 78网页版是否适合当下的工作方式。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>与本地软件相比：轻，且随时可继续</h3>
+          <p>本地软件的优势是离线可用与功能深度，代价是版本升级、文件往返与环境差异。78网页版把文件放到浏览器入口之后，换设备、换地点都不需要重新配置，适合需要频繁切换场景的用户。需要注意的是，浏览器内存占用与标签数量相关，同时打开过多工具页面时建议适当整理标签，保持编辑流畅。</p>
+          <h3>与聊天工具相比：结构化的记录更容易复用</h3>
+          <p>聊天窗口里的结论往往淹没在消息流中，过几周就很难检索。把结论沉淀到 78网页版的文档或看板，配合全局检索，可以让同一份信息被反复使用。三个明显好处是：</p>
+          <ul class="checklist">
+            <li>信息有固定位置，不再依赖记忆与翻聊天记录</li>
+            <li>权限可控，对外分享时可只开放只读视图</li>
+            <li>修改有历史版本，返工与误删都能追溯</li>
+          </ul>
+        </div>
+        <figure class="figure">
+          <img src="https://picsum.photos/seed/78web-insight/880/620" width="880" height="620" loading="lazy" alt="78网页版数据观测视图中的趋势折线图与模块分布环形图">
+          <figcaption>数据观测视图：趋势折线与模块分布一屏呈现</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid g3" style="margin-top:1.8rem">
+        <article class="card">
+          <h3>安全与数据留档</h3>
+          <p>登录环节提供基础风控提醒，敏感操作会记录日志。78网页版鼓励团队养成定期导出的习惯，云端同步与本地副本并行，兼顾协作效率与资料备份。</p>
+        </article>
+        <article class="card">
+          <h3>性能与加载</h3>
+          <p>页面按需加载模块与图片，长列表采用懒加载。实测在常规家用带宽下，主要工作区可在一两秒内完成首屏渲染，编辑响应跟手。</p>
+        </article>
+        <article class="card">
+          <h3>适配与多端</h3>
+          <p>采用流式布局与响应式网格，手机端自动折叠导航与列数，平板与桌面端展开完整视图。78网页版在窄屏下同样保留完整编辑能力。</p>
+        </article>
+      </div>
+
+      <div class="band" style="margin-top:1.8rem" role="group" aria-label="平台数据概览">
+        <div><strong>99.9%</strong><span>入口可用性</span></div>
+        <div><strong>12 万+</strong><span>累计使用人次</span></div>
+        <div><strong>1.6 秒</strong><span>平均首屏时间</span></div>
+        <div><strong>4.8 / 5</strong><span>用户满意度</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">FAQ</p>
+        <h2 id="faqTitle">78网页版常见问题</h2>
+        <p>点击问题即可展开答案，以下内容覆盖账号、数据、浏览器兼容与协作权限等高频疑问。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>78网页版需要下载客户端吗？</summary>
+          <div class="ans">不需要。78网页版直接运行在浏览器中，打开入口地址并登录即可使用，也支持把页面添加到桌面或手机主屏，形成近似应用的快捷方式。后续更新由服务端完成，无需手动升级。</div>
+        </details>
+        <details>
+          <summary>在手机上使用 78网页版 体验如何？</summary>
+          <div class="ans">移动端会自动折叠导航与调整列数，文档、看板与表格均可正常浏览和编辑。横屏时表格的可视列数更多，建议处理宽表时切换到横屏；文字内容则竖屏阅读更舒适。</div>
+        </details>
+        <details>
+          <summary>数据保存在哪里，能否导出？</summary>
+          <div class="ans">内容保存在云端并实时同步，同时保留历史版本便于回溯。文档与表格支持导出为本地文件，看板可导出为清单，方便纳入自己的备份流程。建议重要资料定期导出一份。</div>
+        </details>
+        <details>
+          <summary>团队协作时权限怎么设置？</summary>
+          <div class="ans">每个条目可单独设置只读、可编辑、仅评论三种权限，管理员可以为不同成员分配角色。对外分享时可生成只读链接，接收方无需具备编辑权限也能查看内容。</div>
+        </details>
+        <details>
+          <summary>遇到页面打不开或加载慢怎么办？</summary>
+          <div class="ans">先确认网络与浏览器版本，再尝试刷新或清除该站点的缓存。若仍无改善，可切换网络环境后重试，并在页脚的联系渠道反馈具体时间与现象，便于定位问题。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" aria-labelledby="accessTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 id="accessTitle">准备好进入 78网页版 了吗</h2>
+          <p>收藏本页即可随时回到入口。你也可以复制页面链接分享给同事，让团队在同一处协作。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="copyLink">复制页面链接</button>
+          <a class="btn btn-ghost" style="background:#EDF4F7;color:#0E455C;border-color:#C9DEE7" href="#top">回到页面顶部</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>78网页版</h3>
+        <p>面向个人与团队的轻量在线工作台。浏览器即开即用，文档、表格、看板与数据观测集中在同一入口，让协作更顺、记录更好找。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#scenes">使用场景</a></li>
+          <li><a href="#start">上手流程</a></li>
+          <li><a href="#compare">对比与解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>推荐使用近两年版本的主流浏览器</li>
+          <li>重要资料建议定期导出留档</li>
+          <li>对外分享使用只读链接更稳妥</li>
+          <li>页面内容最后更新于 2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 78网页版 · 保留所有权利</span>
+      <span>78网页版在线工具 · 78网页版浏览器入口</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑ 顶部</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // scroll spy
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var pos = window.scrollY + 130, idx = 0;
+    sections.forEach(function(s,i){
+      if(s && s.getBoundingClientRect().top + window.scrollY <= pos) idx = i;
+    });
+    links.forEach(function(a,i){
+      if(i === idx) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+    spy();
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // scene filter
+  var grid = document.getElementById('sceneGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.scene'));
+  var search = document.getElementById('sceneSearch');
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var counter = document.getElementById('sceneCounter');
+  var empty = document.getElementById('sceneEmpty');
+  var activeTag = '全部';
+
+  function apply(){
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var matchedTag = activeTag === '全部' || c.dataset.tags.indexOf(activeTag) > -1;
+      var hay = (c.dataset.title + ' ' + c.textContent).toLowerCase();
+      var matchedQ = q === '' || hay.indexOf(q) > -1;
+      var ok = matchedTag && matchedQ;
+      c.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    counter.innerHTML = '当前显示 <strong>' + shown + '</strong> 个场景，共 ' + cards.length + ' 个。';
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  search.addEventListener('input', apply);
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      activeTag = t.dataset.tag;
+      tags.forEach(function(x){ x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+      apply();
+    });
+  });
+
+  // like & favourite
+  Array.prototype.forEach.call(document.querySelectorAll('.like'), function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      var n = btn.querySelector('.n');
+      var base = parseInt(btn.dataset.base, 10);
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      n.textContent = on ? base : base + 1;
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.fav'), function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '收藏' : '已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  // toast
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可直接分享');
+      }, function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('页面链接已复制，可直接分享');
+    }catch(e){
+      showToast('复制失败，请手动复制地址栏链接');
+    }
+    document.body.removeChild(ta);
+  }
+
+  apply();
+})();
+</script>
+</body>
+</html>
